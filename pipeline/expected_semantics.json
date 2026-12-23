@@ -151,6 +151,16 @@
    null
   ],
   [
+   "claude-fable-5-2",
+   "Claude Fable 5.2",
+   "lifecycle",
+   "Active",
+   null,
+   null,
+   "2027-11-09",
+   null
+  ],
+  [
    "claude-haiku-4-5-20251001",
    "Claude Haiku 4.5",
    "lifecycle",
@@ -221,6 +231,16 @@
    null
   ],
   [
+   "claude-mythos-5-2",
+   "Claude Mythos 5.2",
+   "lifecycle",
+   "Active",
+   null,
+   null,
+   "2027-11-09",
+   null
+  ],
+  [
    "claude-mythos-preview",
    "Claude Mythos Preview",
    "lifecycle",
@@ -254,11 +274,11 @@
    "claude-opus-4-5-20251101",
    "Claude Opus 4.5",
    "lifecycle",
-   "Active",
+   "Deprecated",
+   "2026-11-23",
+   "2027-01-22",
    null,
-   null,
-   "2026-11-24",
-   null
+   "claude-opus-5-6 or claude-opus-5-5"
   ],
   [
    "claude-opus-4-6",
@@ -311,6 +331,16 @@
    null
   ],
   [
+   "claude-opus-5-6",
+   "Claude Opus 5.6",
+   "lifecycle",
+   "Active",
+   null,
+   null,
+   "2027-12-21",
+   null
+  ],
+  [
    "claude-sonnet-4-20250514",
    "Claude Sonnet 4",
    "lifecycle",
@@ -324,11 +354,11 @@
    "claude-sonnet-4-5-20250929",
    "Claude Sonnet 4.5",
    "lifecycle",
-   "Deprecated",
+   "Retired",
    "2026-09-30",
    "2026-11-30",
    null,
-   "claude-sonnet-5-5"
+   "claude-sonnet-5-6"
   ],
   [
    "claude-sonnet-4-6",
@@ -359,12 +389,22 @@
    null,
    "2027-09-28",
    null
+  ],
+  [
+   "claude-sonnet-5-6",
+   "Claude Sonnet 5.6",
+   "lifecycle",
+   "Active",
+   null,
+   null,
+   "2027-12-21",
+   null
   ]
  ],
  "anthropic_models": [
   [
-   "claude-fable-5-1",
-   "Claude Fable 5.1",
+   "claude-fable-5-2",
+   "Claude Fable 5.2",
    "current",
    "listed",
    null,
@@ -383,8 +423,8 @@
    null
   ],
   [
-   "claude-opus-5-5",
-   "Claude Opus 5.5",
+   "claude-opus-5-6",
+   "Claude Opus 5.6",
    "current",
    "listed",
    null,
@@ -393,8 +433,8 @@
    null
   ],
   [
-   "claude-sonnet-5-5",
-   "Claude Sonnet 5.5",
+   "claude-sonnet-5-6",
+   "Claude Sonnet 5.6",
    "current",
    "listed",
    null,
@@ -452,7 +492,7 @@
    "2026-06-02",
    "2026-12-01",
    null,
-   "gpt-image-2.5-sunburst or gpt-image-2.5-flare"
+   "gpt-image-2.6-sunburst or gpt-image-2.6-flare"
   ],
   [
    "code-cushman-001",
@@ -602,7 +642,7 @@
    "2025-11-14",
    "2026-05-12",
    null,
-   "gpt-image-2 , gpt-image-1 , or gpt-image-1-mini"
+   "Image generation guide"
   ],
   [
    "dall-e-3",
@@ -612,7 +652,7 @@
    "2025-11-14",
    "2026-05-12",
    null,
-   "gpt-image-2 , gpt-image-1 , or gpt-image-1-mini"
+   "Image generation guide"
   ],
   [
    "davinci",
@@ -735,6 +775,26 @@
    "gpt-5.6-sol"
   ],
   [
+   "gpt-4-0125-preview",
+   "gpt-4-0125-preview",
+   "lifecycle",
+   null,
+   "2025-09-26",
+   "2026-03-26",
+   null,
+   "gpt-5 , or gpt-4.1 for latency-sensitive tasks that don’t require reasoning"
+  ],
+  [
+   "gpt-4-0314",
+   "gpt-4-0314",
+   "lifecycle",
+   null,
+   "2025-09-26",
+   "2026-03-26",
+   null,
+   "gpt-5 , or gpt-4.1 for latency-sensitive tasks that don’t require reasoning"
+  ],
+  [
    "gpt-4-0613",
    "gpt-4-0613",
    "lifecycle",
@@ -789,7 +849,7 @@
    "gpt-4-32k-0314",
    "lifecycle",
    null,
-   "2024-06-06",
+   "2023-06-13",
    "2025-06-06",
    null,
    "gpt-4o"
@@ -845,6 +905,26 @@
    "gpt-5.6-sol"
   ],
   [
+   "gpt-4-turbo-preview",
+   "gpt-4-turbo-preview",
+   "lifecycle",
+   null,
+   "2025-09-26",
+   "2026-03-26",
+   null,
+   "gpt-5 , or gpt-4.1 for latency-sensitive tasks that don’t require reasoning"
+  ],
+  [
+   "gpt-4-turbo-preview-completions",
+   "gpt-4-turbo-preview-completions",
+   "lifecycle",
+   null,
+   "2025-09-26",
+   "2026-03-26",
+   null,
+   "gpt-5 , or gpt-4.1 for latency-sensitive tasks that don’t require reasoning"
+  ],
+  [
    "gpt-4-vision-preview",
    "gpt-4-vision-preview",
    "lifecycle",
@@ -853,6 +933,46 @@
    "2024-12-06",
    null,
    "gpt-4o"
+  ],
+  [
+   "gpt-4.1",
+   "gpt-4.1",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
+  ],
+  [
+   "gpt-4.1-2025-04-14",
+   "gpt-4.1-2025-04-14",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
+  ],
+  [
+   "gpt-4.1-mini",
+   "gpt-4.1-mini",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
+  ],
+  [
+   "gpt-4.1-mini-2025-04-14",
+   "gpt-4.1-mini-2025-04-14",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
   ],
   [
    "gpt-4.1-nano",
@@ -885,6 +1005,16 @@
    "gpt-4.1"
   ],
   [
+   "gpt-4o",
+   "gpt-4o",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
+  ],
+  [
    "gpt-4o-2024-05-13",
    "gpt-4o-2024-05-13",
    "lifecycle",
@@ -893,6 +1023,26 @@
    "2026-10-23",
    null,
    "gpt-5.6-sol"
+  ],
+  [
+   "gpt-4o-2024-08-06",
+   "gpt-4o-2024-08-06",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
+  ],
+  [
+   "gpt-4o-2024-11-20",
+   "gpt-4o-2024-11-20",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
   ],
   [
    "gpt-4o-audio",
@@ -923,6 +1073,26 @@
    "2025-10-10",
    null,
    "gpt-audio-1.5"
+  ],
+  [
+   "gpt-4o-mini",
+   "gpt-4o-mini",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
+  ],
+  [
+   "gpt-4o-mini-2024-07-18",
+   "gpt-4o-mini-2024-07-18",
+   "lifecycle",
+   null,
+   "2026-10-14",
+   "2027-01-14",
+   null,
+   "gpt-6-luna"
   ],
   [
    "gpt-4o-mini-audio",
@@ -1122,7 +1292,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol"
+   "gpt-6.2-sol"
   ],
   [
    "gpt-5-2025-08-07",
@@ -1132,7 +1302,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol"
+   "gpt-6.2-sol"
   ],
   [
    "gpt-5-chat-latest",
@@ -1162,7 +1332,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-terra"
+   "gpt-6.1-terra"
   ],
   [
    "gpt-5-mini-2025-08-07",
@@ -1172,7 +1342,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-terra"
+   "gpt-6.1-terra"
   ],
   [
    "gpt-5-nano",
@@ -1182,7 +1352,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-luna"
+   "gpt-6-luna"
   ],
   [
    "gpt-5-nano-2025-08-07",
@@ -1192,7 +1362,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-luna"
+   "gpt-6-luna"
   ],
   [
    "gpt-5-pro",
@@ -1202,7 +1372,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol ( reasoning.mode: pro )"
+   "gpt-6.2-sol ( reasoning.mode: pro ) in the Responses API"
   ],
   [
    "gpt-5-pro-2025-10-06",
@@ -1212,7 +1382,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol ( reasoning.mode: pro )"
+   "gpt-6.2-sol ( reasoning.mode: pro ) in the Responses API"
   ],
   [
    "gpt-5.1",
@@ -1222,7 +1392,7 @@
    "2026-10-01",
    "2027-04-01",
    null,
-   "gpt-6-sol"
+   "gpt-6.2-sol"
   ],
   [
    "gpt-5.1-2025-11-13",
@@ -1232,7 +1402,7 @@
    "2026-10-01",
    "2027-04-01",
    null,
-   "gpt-6-sol"
+   "gpt-6.2-sol"
   ],
   [
    "gpt-5.1-chat-latest",
@@ -1312,7 +1482,7 @@
    "2026-10-01",
    "2027-04-01",
    null,
-   "gpt-6-sol"
+   "gpt-6.2-sol"
   ],
   [
    "gpt-5.4-cyber",
@@ -1343,6 +1513,16 @@
    "2027-04-01",
    null,
    "gpt-6-luna"
+  ],
+  [
+   "gpt-5.5-cyber-preview",
+   "gpt-5.5-cyber-preview",
+   "lifecycle",
+   null,
+   "2026-11-05",
+   "2027-02-01",
+   null,
+   "The most capable cyber model available to you."
   ],
   [
    "gpt-audio",
@@ -1412,7 +1592,7 @@
    "2026-06-02",
    "2026-12-01",
    null,
-   "gpt-image-2.5-sunburst or gpt-image-2.5-flare"
+   "gpt-image-2.6-sunburst or gpt-image-2.6-flare"
   ],
   [
    "gpt-image-1.5",
@@ -1422,7 +1602,7 @@
    "2026-06-02",
    "2026-12-01",
    null,
-   "gpt-image-2.5-sunburst or gpt-image-2.5-flare"
+   "gpt-image-2.6-sunburst or gpt-image-2.6-flare"
   ],
   [
    "gpt-image-1.5-2025-12-16",
@@ -1432,7 +1612,37 @@
    "2026-06-02",
    "2026-12-01",
    null,
-   "gpt-image-2.5-sunburst or gpt-image-2.5-flare"
+   "gpt-image-2.6-sunburst or gpt-image-2.6-flare"
+  ],
+  [
+   "gpt-image-2",
+   "gpt-image-2",
+   "lifecycle",
+   null,
+   "2026-11-10",
+   "2027-02-10",
+   null,
+   "gpt-image-2.6-sunburst or gpt-image-2.6-flare"
+  ],
+  [
+   "gpt-image-2-2026-04-21",
+   "gpt-image-2-2026-04-21",
+   "lifecycle",
+   null,
+   "2026-11-10",
+   "2027-02-10",
+   null,
+   "gpt-image-2.6-sunburst or gpt-image-2.6-flare"
+  ],
+  [
+   "gpt-live-1",
+   "gpt-live-1",
+   "lifecycle",
+   null,
+   "2026-12-01",
+   "2027-06-01",
+   null,
+   "gpt-live-1.1"
   ],
   [
    "gpt-realtime",
@@ -1441,6 +1651,16 @@
    null,
    "2026-07-20",
    "2027-01-20",
+   null,
+   "gpt-realtime-2.1"
+  ],
+  [
+   "gpt-realtime-2",
+   "gpt-realtime-2",
+   "lifecycle",
+   null,
+   "2026-12-01",
+   "2027-06-01",
    null,
    "gpt-realtime-2.1"
   ],
@@ -1552,7 +1772,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol"
+   "gpt-6.2-sol"
   ],
   [
    "o3-2025-04-16",
@@ -1562,7 +1782,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol"
+   "gpt-6.2-sol"
   ],
   [
    "o3-deep-research",
@@ -1612,7 +1832,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol ( reasoning.mode: pro )"
+   "gpt-6.2-sol ( reasoning.mode: pro ) in the Responses API"
   ],
   [
    "o3-pro-2025-06-10",
@@ -1622,7 +1842,7 @@
    "2026-06-11",
    "2026-12-11",
    null,
-   "gpt-5.6-sol ( reasoning.mode: pro )"
+   "gpt-6.2-sol ( reasoning.mode: pro ) in the Responses API"
   ],
   [
    "o4-mini",
@@ -1672,7 +1892,7 @@
    "2026-03-24",
    "2026-09-24",
    null,
-   "—"
+   "No one-to-one replacement"
   ],
   [
    "sora-2-2025-10-06",
@@ -1682,7 +1902,7 @@
    "2026-03-24",
    "2026-09-24",
    null,
-   "—"
+   "No one-to-one replacement"
   ],
   [
    "sora-2-2025-12-08",
@@ -1692,7 +1912,7 @@
    "2026-03-24",
    "2026-09-24",
    null,
-   "—"
+   "No one-to-one replacement"
   ],
   [
    "sora-2-pro",
@@ -1702,7 +1922,7 @@
    "2026-03-24",
    "2026-09-24",
    null,
-   "—"
+   "No one-to-one replacement"
   ],
   [
    "sora-2-pro-2025-10-06",
@@ -1712,7 +1932,7 @@
    "2026-03-24",
    "2026-09-24",
    null,
-   "—"
+   "No one-to-one replacement"
   ],
   [
    "text-ada-001",
@@ -1967,16 +2187,6 @@
  ],
  "openai_models": [
   [
-   "gpt-6-astra",
-   "GPT-6 Astra",
-   "current",
-   "listed",
-   null,
-   null,
-   null,
-   null
-  ],
-  [
    "gpt-6-luna",
    "GPT-6 Luna",
    "current",
@@ -1987,8 +2197,8 @@
    null
   ],
   [
-   "gpt-6.1-sol",
-   "GPT-6.1 Sol",
+   "gpt-6.1-terra",
+   "GPT-6.1 Terra",
    "current",
    "listed",
    null,
@@ -1997,8 +2207,18 @@
    null
   ],
   [
-   "gpt-6.1-terra",
-   "GPT-6.1 Terra",
+   "gpt-6.2-sol",
+   "GPT-6.2 Sol",
+   "current",
+   "listed",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "gpt-6.3-astra",
+   "GPT-6.3 Astra",
    "current",
    "listed",
    null,
@@ -2049,8 +2269,8 @@
    null
   ],
   [
-   "deepseek-v4.1-flash-1017",
-   "DeepSeek-V4.1-Flash-1017",
+   "deepseek-v4.1-flash-1214",
+   "DeepSeek-V4.1-Flash-1214",
    "current",
    "listed",
    null,

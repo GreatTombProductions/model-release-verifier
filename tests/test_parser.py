@@ -277,6 +277,41 @@ def test_real_captures_both_layouts():
           octo["anthropic_deprecations"]["claude-sonnet-4-5-20250929"]["retirement"] == "2026-11-30")
     check("oct capture: GPT-6.1 Sol family", octo["openai_models"]["gpt-6.1-sol"]["family"] == "GPT-6.1 Sol")
     check("oct capture: overview family without tagline", octo["anthropic_models"]["claude-opus-5-5"]["family"] == "Claude Opus 5.5")
+    dec = {n: v for (n, f), v in seen.items() if "20261223" in f}
+    s45 = dec["anthropic_deprecations"]["claude-sonnet-4-5-20250929"]
+    check("dec capture: the vendor's own row calls sonnet 4.5 Retired",
+          (s45["stated_status"], s45["status"], s45["retirement"]) == ("Retired", "retired", "2026-11-30"))
+    check("dec capture: opus 4.5 Deprecated, not retired",
+          dec["anthropic_deprecations"]["claude-opus-4-5-20251101"]["status"] == "deprecated")
+    odep = dec["openai_deprecations"]
+    check("dec capture: notice date column is the announcement",
+          (odep["gpt-4o"]["announced"], odep["gpt-4o"]["retirement"]) == ("2026-10-14", "2027-01-14"))
+    check("dec capture: price note stripped from code id", odep["text-davinci-003"]["announced"] == "2023-07-06")
+    check("dec capture: feature list is not a model", "Datasets" not in odep)
+    check("dec capture: fine-tuning row is not babbage-002's shutdown", odep["babbage-002"]["retirement"] != "2024-10-28")
+    check("dec capture: earliest estimate is not a shutdown", odep["gpt-4-0314"]["retirement"] == "2026-03-26")
+
+
+def test_openai_december_cells():
+    html = """
+    <table>
+    <tr><th>Shutdown date</th><th>Affected model or feature</th><th>Listed replacement</th><th>Notice date</th></tr>
+    <tr><td>Jan 4, 2024</td><td><code>text-davinci-003</code> <small class="deprecation-archive-price">Historical price $20.00 / 1M tokens</small></td><td><code>gpt-3.5-turbo-instruct</code></td><td>Jul 6, 2023</td></tr>
+    <tr><td>Nov 30, 2026</td><td>Evals API and dashboard, Datasets, prompt optimizer</td><td>Promptfoo</td><td>Jun 3, 2026</td></tr>
+    <tr><td>July 21, 2025</td><td>ada</td><td>babbage-002</td><td>Jul 6, 2023</td></tr>
+    <tr><td>Oct 28, 2024</td><td>New fine-tuning training on <code>babbage-002</code></td><td><code>gpt-4o-mini</code></td><td>Aug 29, 2024</td></tr>
+    <tr><td>Mar 23, 2023</td><td><code>code-davinci-002</code> (Codex models)</td><td><code>gpt-4o</code></td><td>Mar 20, 2023</td></tr>
+    <tr><td>Jun 13, 2024 Earliest estimate</td><td><code>gpt-4-0314</code></td><td><code>gpt-4o</code></td><td>Jun 13, 2023</td></tr>
+    </table>
+    """
+    by_id = {r["model_id"]: r for r in P.parse_openai_deprecations(html, fetched_at="x")}
+    check("openai dec cells: code id with price note", by_id["text-davinci-003"]["retirement"] == "2024-01-04")
+    check("openai dec cells: notice column", by_id["text-davinci-003"]["announced"] == "2023-07-06")
+    check("openai dec cells: feature list skipped", "Datasets" not in by_id)
+    check("openai dec cells: bare whole-cell id kept", by_id["ada"]["retirement"] == "2025-07-21")
+    check("openai dec cells: prose row skipped", "babbage-002" not in by_id)
+    check("openai dec cells: parenthetical qualifier kept", by_id["code-davinci-002"]["announced"] == "2023-03-20")
+    check("openai dec cells: estimate skipped", "gpt-4-0314" not in by_id)
 
 
 # --- Kimi platform fixture --------------------------------------------------
@@ -308,4 +343,5 @@ if __name__ == "__main__":
     test_deepseek_docs_oct_layout()
     test_deepseek_docs_1017_layout()
     test_real_captures_both_layouts()
+    test_openai_december_cells()
     print("ALL PASS")

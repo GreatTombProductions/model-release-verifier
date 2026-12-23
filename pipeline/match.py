@@ -252,6 +252,12 @@ def _collect_matches(vendor: str, model_ref: str, index: dict) -> list:
             continue
         if normalize_family(rec.get("family") or "") == fam:
             out.append(rec)
+    # A dated snapshot the vendor lists by its exact id answers for itself:
+    # gpt-4o-2024-05-13 is not judged by gpt-4o's own row.
+    if ref != base_id(ref):
+        exact = [rec for rec in out if normalize_model_id(rec["model_id"]) == ref]
+        if exact:
+            return exact
     return out
 
 

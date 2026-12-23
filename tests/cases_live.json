@@ -1,6 +1,6 @@
 {
-  "note": "Run against the shipped index (data/generated/index.json in the source tree). Verdicts were determined by hand from the 2026-10-06 vendor captures; rebuild from new captures means re-deriving these, not copying tool output.",
-  "captured": "20261006T225628Z",
+  "note": "Run against the shipped index (data/generated/index.json in the source tree). Verdicts were determined by hand from the 2026-12-23 vendor captures; rebuild from new captures means re-deriving these, not copying tool output.",
+  "captured": "20261223T053042Z",
   "cases": [
     {
       "claim": "Anthropic released Claude Opus 5.5",
@@ -55,7 +55,7 @@
       "verdict": "unverifiable"
     },
     {
-      "claim": "OpenAI released GPT-6.1 Sol",
+      "claim": "OpenAI released GPT-6.2 Sol",
       "verdict": "confirmed"
     },
     {
@@ -68,6 +68,22 @@
     },
     {
       "claim": "Kimi launched K3",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "Anthropic retired Claude Sonnet 4.5",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "Anthropic released Claude Sonnet 5.6",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "OpenAI will shut down gpt-4o on January 14, 2027",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "OpenAI retired gpt-4o-2024-05-13 on October 23, 2026",
       "verdict": "confirmed"
     }
   ]

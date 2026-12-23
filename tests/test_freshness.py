@@ -12,14 +12,14 @@ sys.path.insert(0, str(PROJECT / "pipeline"))
 import freshness  # noqa: E402
 
 RAW = PROJECT / "data" / "raw"
-STAMP = "20261030T075912Z"
+STAMP = "20261223T053042Z"
 STORED = {
     source_id: (RAW / f"{source_id}-{STAMP}.html").read_bytes()
     for source_id, _url in freshness.SOURCES
 }
 # The published index was built on this date. An earlier clock puts shutdown
 # statuses that are derived from the date back to deprecated.
-PUBLISHED_DAY = datetime(2026, 10, 30, tzinfo=timezone.utc)
+PUBLISHED_DAY = datetime(2026, 12, 23, tzinfo=timezone.utc)
 LOCAL = freshness.published_loader(str(PROJECT))
 
 

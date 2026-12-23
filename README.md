@@ -34,7 +34,7 @@ The index is a snapshot. The page shows the build date and, for each vendor page
 
 From the repository root:
 
-- `python3 tests/test_parser.py`: parsers against fixtures for both page layouts seen so far, fail-closed checks on unknown wording, and every capture in `data/raw/`
+- `python3 tests/test_parser.py`: parsers against fixtures for the page layouts seen so far, fail-closed checks on unknown wording, and every capture in `data/raw/`
 - `python3 tests/test_match.py` and `node tests/test_match_js.js`: the shared case table (including checks against the shipped `data/index.json`) through the Python reference and the JavaScript matcher, plus a differential parity pass comparing the two implementations' full results
 - `SMOKE_SITE=. python3 tests/run_browser_smoke.py`: serves this directory and drives the page in headless Chromium (needs Node with Playwright)
 

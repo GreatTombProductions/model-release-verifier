@@ -82,7 +82,8 @@ def _parse_us_date(s: str) -> Optional[str]:
     US-form and silently dropped every ISO-dated retirement)."""
     if not s:
         return None
-    s = s.strip()
+    # October 2026 wrote some ISO dates with non-breaking hyphens (U+2011).
+    s = s.replace("\u2011", "-").replace("\u2010", "-").strip()
     m = re.match(r"([A-Za-z]+)\s+(\d{1,2}),?\s*(\d{4})", s)
     if m:
         mon = MONTHS.get(m.group(1)) or MONTHS_ABBR.get(m.group(1)[:3])
@@ -344,6 +345,55 @@ def parse_anthropic_models(html: str, fetched_at: str = "") -> List[dict]:
 # OpenAI — deprecations page (lifecycle records)
 # ---------------------------------------------------------------------------
 
+def _openai_model_ids(cell_html: str) -> List[str]:
+    """Model ids in one deprecation cell (rule shared with Model Lifecycle Watch).
+
+    Prefer <code> contents, after dropping the archive-price note. A cell whose
+    remaining prose mentions a model ("New fine-tuning training on babbage-002")
+    is not that model's shutdown. A comma-separated feature list with no <code>
+    ("Datasets, prompt optimizer") is not a list of model ids either: a fragment
+    with neither a digit nor a hyphen is kept only when it is the whole cell
+    ("ada"). Plain-text fixtures have no <code> and still split on commas.
+    """
+    without_price = re.sub(
+        r'<small\b[^>]*class="[^"]*deprecation-archive-price[^"]*"[^>]*>.*?</small>',
+        " ",
+        cell_html,
+        flags=re.S,
+    )
+    codes = re.findall(r"<code[^>]*>(.*?)</code>", without_price, flags=re.S)
+    if codes:
+        remainder = re.sub(r"<code[^>]*>.*?</code>", " ", without_price, flags=re.S)
+        # A parenthetical qualifier ("(Codex models)") still names the model.
+        # Other prose ("New fine-tuning training on") does not.
+        qualifier = re.sub(r"\s*\([^)]*\)", "", _strip_tags(remainder))
+        if re.sub(r"[\s,|/]+", "", qualifier):
+            return []
+        parts: List[str] = []
+        for code in codes:
+            parts.extend(re.split(r"[|,]+", _strip_tags(code)))
+        from_code = True
+    else:
+        parts = re.split(r"[|,]+", _strip_tags(cell_html))
+        from_code = False
+    whole = _strip_tags(cell_html)
+    out: List[str] = []
+    for mid in parts:
+        mid = mid.strip()
+        if not mid:
+            continue
+        # API/system deprecations are not models (Assistants API, /v1/engines,
+        # OpenAI-Beta: ...); model ids never contain spaces/equals/colons.
+        if mid.startswith("/") or "api" in mid.lower() or mid.startswith("OpenAI-Beta"):
+            continue
+        if " " in mid or "=" in mid or ":" in mid:
+            continue
+        if not from_code and mid != whole and not re.search(r"[\d-]", mid):
+            continue
+        out.append(mid)
+    return out
+
+
 def parse_openai_deprecations(html: str, fetched_at: str = "") -> List[dict]:
     """Deprecation sections: 'YYYY-MM-DD: <title>' header + table with
     Shutdown date | Model/system | Recommended replacement columns."""
@@ -366,23 +416,27 @@ def parse_openai_deprecations(html: str, fetched_at: str = "") -> List[dict]:
         m = re.findall(r"(\d{4}-\d{2}-\d{2}):", before)
         ann_date = m[-1] if m else None
 
+        i_notice = next(
+            (i for i, h in enumerate(header) if "notice" in h.lower() or h.lower().startswith("announc")),
+            None,
+        )
         for row in rows[1:]:
-            cells = [_strip_tags(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, flags=re.S)]
+            raw_cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, flags=re.S)
+            cells = [_strip_tags(c) for c in raw_cells]
             if len(cells) <= max(i_date, i_model, i_repl):
+                continue
+            # "Jun 13, 2024 Earliest estimate" is not a shutdown date.
+            if re.search(r"earliest|estimate", cells[i_date], flags=re.I):
                 continue
             ret_date = _parse_us_date(cells[i_date])
             if not ret_date:
                 continue
-            for mid in re.split(r"[|,]+", cells[i_model]):
-                mid = mid.strip()
-                if not mid:
-                    continue
-                # API/system deprecations are not models; model IDs never
-                # contain spaces/equals/colons (S126 trap).
-                if mid.startswith("/") or "api" in mid.lower() or mid.startswith("OpenAI-Beta"):
-                    continue
-                if " " in mid or "=" in mid or ":" in mid:
-                    continue
+            # A Notice date column is what the page states. The older
+            # "YYYY-MM-DD:" heading walk remains only when that column is absent.
+            announced = ann_date
+            if i_notice is not None and i_notice < len(cells):
+                announced = _parse_us_date(cells[i_notice]) or ann_date
+            for mid in _openai_model_ids(raw_cells[i_model]):
                 status = "retired" if ret_date <= _today_iso() else "deprecated"
                 records.append({
                     "vendor": "OpenAI",
@@ -390,11 +444,11 @@ def parse_openai_deprecations(html: str, fetched_at: str = "") -> List[dict]:
                     "family": mid,
                     "kind": "lifecycle",
                     "status": status,
-                    "announced": ann_date,
+                    "announced": announced,
                     "retirement": ret_date,
                     "replacement": cells[i_repl] or None,
                     "source_url": OPENAI_DEPRECATIONS_URL,
-                    "evidence": f"Announced {ann_date}; shutdown {ret_date}"
+                    "evidence": f"Announced {announced}; shutdown {ret_date}"
                                 + (f"; replacement {cells[i_repl]}" if cells[i_repl] else ""),
                 })
     if not records:

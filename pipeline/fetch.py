@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch vendor semantic-authority pages with multi-transport + deadline discipline.
 
-Patterns (S119/S121/S126, folded into DATA_SOURCE_PATTERNS.md):
+Patterns (S119/S121/S126, folded into DATA_SOURCE_PATTERNS.md and modules/docs/vendor-pages.md):
   - Multi-transport fetch: urllib first, curl fallback. Transport divergence is
     real (platform.claude.com 404s via urllib while curl returns 200).
   - Per-source hard wall-clock deadline (thread + join timeout): a hanging

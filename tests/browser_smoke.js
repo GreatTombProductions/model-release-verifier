@@ -39,10 +39,13 @@ const { chromium } = require('playwright');
 
     let v = await verdict('DeepSeek retired deepseek-v4-flash');
     assert.strictEqual(v.badge, 'confirmed', v.reason);
-    assert((await page.locator('#result .evidence').first().textContent()).includes('served by DeepSeek-V4.1-Flash-1017'));
+    assert((await page.locator('#result .evidence').first().textContent()).includes('served by DeepSeek-V4.1-Flash-1214'));
     v = await verdict('Anthropic will retire Claude Sonnet 4.5 on November 30, 2026');
     assert.strictEqual(v.badge, 'confirmed', v.reason);
-    v = await verdict('OpenAI released GPT-6.1 Sol.');
+    v = await verdict('Anthropic retired Claude Sonnet 4.5');
+    assert.strictEqual(v.badge, 'confirmed', v.reason);
+    assert(v.reason.includes('retired'), v.reason);
+    v = await verdict('OpenAI released GPT-6.2 Sol.');
     assert.strictEqual(v.badge, 'confirmed', v.reason);
     v = await verdict('DeepSeek released V4-Flash on July 31');
     assert.strictEqual(v.badge, 'partial', v.reason);
@@ -51,7 +54,7 @@ const { chromium } = require('playwright');
 
     assert.deepStrictEqual(errors, []);
     assert.deepStrictEqual(foreign, [], `third-party requests: ${foreign}`);
-    console.log(`Browser smoke passed (${base}): coverage 4 vendors, 6 capture receipts, example + 5 typed claims, no errors, no third-party requests.`);
+    console.log(`Browser smoke passed (${base}): coverage 4 vendors, 6 capture receipts, example + 6 typed claims, no errors, no third-party requests.`);
   } finally {
     await browser.close();
   }

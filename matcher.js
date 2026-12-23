@@ -202,6 +202,12 @@
       }
       if (normalizeFamily(rec.family) === fam) out.push(rec);
     }
+    // A dated snapshot the vendor lists by its exact id answers for itself:
+    // gpt-4o-2024-05-13 is not judged by gpt-4o's own row.
+    if (ref !== baseId(ref)) {
+      const exact = out.filter(rec => normalizeModelId(rec.model_id) === ref);
+      if (exact.length) return exact;
+    }
     return out;
   }
 
